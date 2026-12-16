@@ -1,11 +1,12 @@
-# Hi, I'm Velmurugan V 👋
-
 <p align="center">
   <img src="./assets/developer-workspace.svg" alt="Illustrated developer workspace — Velmurugan V" width="100%" />
 </p>
 
-<p align="center"><strong>Software Development Engineer · Full-Stack Developer · AI & Automation</strong></p>
-<p align="center"><a href="https://www.linkedin.com/in/velmuruganv11/">LinkedIn</a> · <a href="https://github.com/Velmuruganvaradharaj1122">GitHub</a> · <a href="https://github.com/Velmuruganvaradharaj1122/Portfolio">Portfolio</a></p>
+<p align="center">
+<a href="https://www.linkedin.com/in/velmuruganv11/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122/Portfolio"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-7C3AED?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
+</p>
 
 ## ☕ About me
 
@@ -22,12 +23,23 @@ const velmurugan = {
 
 I build web applications, APIs and automation solutions, with a focus on practical enterprise software.
 
-## ⚡ Tech stack
+## ⚡ Technology toolkit
 
-| Frontend | Backend | Databases | Tools |
-| --- | --- | --- | --- |
-| React · TypeScript · JavaScript | Node.js · Express | MySQL | Git · GitHub |
-| HTML · CSS · Tailwind CSS | Python · FastAPI | PostgreSQL · MongoDB | Docker · Figma |
+**Frontend**
+
+![React](https://img.shields.io/badge/React-20283b?style=for-the-badge&logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-20283b?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-20283b?style=for-the-badge&logo=javascript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-20283b?style=for-the-badge&logo=tailwindcss&logoColor=white)
+
+**Backend**
+
+![Python](https://img.shields.io/badge/Python-20283b?style=for-the-badge&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-20283b?style=for-the-badge&logo=fastapi&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-20283b?style=for-the-badge&logo=nodejs&logoColor=white) ![Express](https://img.shields.io/badge/Express-20283b?style=for-the-badge&logo=express&logoColor=white)
+
+**Data**
+
+![MySQL](https://img.shields.io/badge/MySQL-20283b?style=for-the-badge&logo=mysql&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-20283b?style=for-the-badge&logo=postgresql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-20283b?style=for-the-badge&logo=mongodb&logoColor=white)
+
+**Engineering**
+
+![Git](https://img.shields.io/badge/Git-20283b?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-20283b?style=for-the-badge&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-20283b?style=for-the-badge&logo=docker&logoColor=white) ![Figma](https://img.shields.io/badge/Figma-20283b?style=for-the-badge&logo=figma&logoColor=white)
 
 ## 🚀 Featured personal projects
 
@@ -40,7 +52,7 @@ I build web applications, APIs and automation solutions, with a focus on practic
 | [Python Word Game](https://github.com/Velmuruganvaradharaj1122/word_game_python) | Python word puzzle |
 | [Memory Game](https://github.com/Velmuruganvaradharaj1122/Memory_game) | JavaScript matching game |
 
-## 📚 Currently exploring
+## 🧭 Engineering focus
 
 AI-powered applications, enterprise integrations, cloud deployment and secure software engineering.
 
