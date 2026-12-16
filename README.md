@@ -27,19 +27,27 @@ I build web applications, APIs and automation solutions, with a focus on practic
 
 **Frontend**
 
-![React](https://img.shields.io/badge/React-20283b?style=for-the-badge&logo=react&logoColor=white) ![TypeScript](https://img.shields.io/badge/TypeScript-20283b?style=for-the-badge&logo=typescript&logoColor=white) ![JavaScript](https://img.shields.io/badge/JavaScript-20283b?style=for-the-badge&logo=javascript&logoColor=white) ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-20283b?style=for-the-badge&logo=tailwindcss&logoColor=white)
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/react/react-original.svg" alt="React" title="React" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" title="Tailwind CSS" width="48" height="48" />
+
+React · TypeScript · JavaScript · Tailwind CSS
 
 **Backend**
 
-![Python](https://img.shields.io/badge/Python-20283b?style=for-the-badge&logo=python&logoColor=white) ![FastAPI](https://img.shields.io/badge/FastAPI-20283b?style=for-the-badge&logo=fastapi&logoColor=white) ![Node.js](https://img.shields.io/badge/Node.js-20283b?style=for-the-badge&logo=nodejs&logoColor=white) ![Express](https://img.shields.io/badge/Express-20283b?style=for-the-badge&logo=express&logoColor=white)
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" title="Python" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fastapi/fastapi-original.svg" alt="FastAPI" title="FastAPI" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nodejs/nodejs-original.svg" alt="Node.js" title="Node.js" width="48" height="48" /> &nbsp; <img src="https://skillicons.dev/icons?i=express&amp;theme=dark" alt="Express" title="Express" width="48" height="48" />
+
+Python · FastAPI · Node.js · Express
 
 **Data**
 
-![MySQL](https://img.shields.io/badge/MySQL-20283b?style=for-the-badge&logo=mysql&logoColor=white) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-20283b?style=for-the-badge&logo=postgresql&logoColor=white) ![MongoDB](https://img.shields.io/badge/MongoDB-20283b?style=for-the-badge&logo=mongodb&logoColor=white)
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" title="PostgreSQL" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mongodb/mongodb-original.svg" alt="MongoDB" title="MongoDB" width="48" height="48" />
+
+MySQL · PostgreSQL · MongoDB
 
 **Engineering**
 
-![Git](https://img.shields.io/badge/Git-20283b?style=for-the-badge&logo=git&logoColor=white) ![GitHub](https://img.shields.io/badge/GitHub-20283b?style=for-the-badge&logo=github&logoColor=white) ![Docker](https://img.shields.io/badge/Docker-20283b?style=for-the-badge&logo=docker&logoColor=white) ![Figma](https://img.shields.io/badge/Figma-20283b?style=for-the-badge&logo=figma&logoColor=white)
+<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg" alt="Git" title="Git" width="48" height="48" /> &nbsp; <img src="https://skillicons.dev/icons?i=github&amp;theme=dark" alt="GitHub" title="GitHub" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/figma/figma-original.svg" alt="Figma" title="Figma" width="48" height="48" />
+
+Git · GitHub · Docker · Figma
 
 ## 🚀 Featured personal projects
 
