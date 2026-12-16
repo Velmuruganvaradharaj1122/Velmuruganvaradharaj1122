@@ -25,29 +25,34 @@ I build web applications, APIs and automation solutions, with a focus on practic
 
 ## ⚡ Technology toolkit
 
-**Frontend**
+<p>My core stack for building, integrating and shipping software.</p>
 
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/react/react-original.svg" alt="React" title="React" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg" alt="TypeScript" title="TypeScript" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg" alt="JavaScript" title="JavaScript" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/tailwindcss/tailwindcss-original.svg" alt="Tailwind CSS" title="Tailwind CSS" width="48" height="48" />
-
-React · TypeScript · JavaScript · Tailwind CSS
-
-**Backend**
-
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg" alt="Python" title="Python" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/fastapi/fastapi-original.svg" alt="FastAPI" title="FastAPI" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nodejs/nodejs-original.svg" alt="Node.js" title="Node.js" width="48" height="48" /> &nbsp; <img src="https://skillicons.dev/icons?i=express&amp;theme=dark" alt="Express" title="Express" width="48" height="48" />
-
-Python · FastAPI · Node.js · Express
-
-**Data**
-
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mysql/mysql-original.svg" alt="MySQL" title="MySQL" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" title="PostgreSQL" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mongodb/mongodb-original.svg" alt="MongoDB" title="MongoDB" width="48" height="48" />
-
-MySQL · PostgreSQL · MongoDB
-
-**Engineering**
-
-<img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg" alt="Git" title="Git" width="48" height="48" /> &nbsp; <img src="https://skillicons.dev/icons?i=github&amp;theme=dark" alt="GitHub" title="GitHub" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/docker/docker-original.svg" alt="Docker" title="Docker" width="48" height="48" /> &nbsp; <img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/figma/figma-original.svg" alt="Figma" title="Figma" width="48" height="48" />
-
-Git · GitHub · Docker · Figma
+<table width="100%">
+<tr>
+<td width="50%" valign="top" align="center">
+<h3>Frontend</h3>
+<p><img src="https://skillicons.dev/icons?i=react&amp;theme=dark" alt="react" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=typescript&amp;theme=dark" alt="typescript" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=javascript&amp;theme=dark" alt="javascript" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=tailwindcss&amp;theme=dark" alt="tailwindcss" width="46" height="46" /></p>
+<p><sub>React · TypeScript · JavaScript · Tailwind CSS</sub></p>
+</td>
+<td width="50%" valign="top" align="center">
+<h3>Backend</h3>
+<p><img src="https://skillicons.dev/icons?i=python&amp;theme=dark" alt="python" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" alt="fastapi" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=nodejs&amp;theme=dark" alt="nodejs" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=express&amp;theme=dark" alt="express" width="46" height="46" /></p>
+<p><sub>Python · FastAPI · Node.js · Express</sub></p>
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top" align="center">
+<h3>Databases</h3>
+<p><img src="https://skillicons.dev/icons?i=mysql&amp;theme=dark" alt="mysql" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=postgresql&amp;theme=dark" alt="postgresql" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=mongodb&amp;theme=dark" alt="mongodb" width="46" height="46" /></p>
+<p><sub>MySQL · PostgreSQL · MongoDB</sub></p>
+</td>
+<td width="50%" valign="top" align="center">
+<h3>Engineering</h3>
+<p><img src="https://skillicons.dev/icons?i=git&amp;theme=dark" alt="git" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=github&amp;theme=dark" alt="github" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=docker&amp;theme=dark" alt="docker" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=figma&amp;theme=dark" alt="figma" width="46" height="46" /></p>
+<p><sub>Git · GitHub · Docker · Figma</sub></p>
+</td>
+</tr>
+</table>
 
 ## 🚀 Featured personal projects
 
