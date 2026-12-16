@@ -31,19 +31,21 @@ I build web applications, APIs and automation solutions, with a focus on practic
 
 ## 🚀 Featured personal projects
 
-| Project | Description |
-| --- | --- |
-| [Portfolio](https://github.com/Velmuruganvaradharaj1122/Portfolio) | Personal developer website |
-| [WEALTHWISE](https://github.com/Velmuruganvaradharaj1122/WEALTHWISE) | Personal finance tracker |
-| [Shopping Cart](https://github.com/Velmuruganvaradharaj1122/Shopping-Cart-Application) | React shopping application |
-| [Movie Search](https://github.com/Velmuruganvaradharaj1122/Movie_search_app) | Movie discovery application |
-| [Python Word Game](https://github.com/Velmuruganvaradharaj1122/word_game_python) | Python word puzzle |
-| [Memory Game](https://github.com/Velmuruganvaradharaj1122/Memory_game) | JavaScript matching game |
+<p align="center">
+<a href="https://github.com/Velmuruganvaradharaj1122/Portfolio"><img src="./assets/project-web.svg" width="49%" alt="Portfolio" /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122/WEALTHWISE"><img src="./assets/project-chart.svg" width="49%" alt="WEALTHWISE" /></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Velmuruganvaradharaj1122/Shopping-Cart-Application"><img src="./assets/project-cart.svg" width="49%" alt="Shopping-Cart-Application" /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122/Movie_search_app"><img src="./assets/project-film.svg" width="49%" alt="Movie_search_app" /></a>
+</p>
+
+<p align="center">
+<a href="https://github.com/Velmuruganvaradharaj1122/word_game_python"><img src="./assets/project-word.svg" width="49%" alt="word_game_python" /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122/Memory_game"><img src="./assets/project-game.svg" width="49%" alt="Memory_game" /></a>
+</p>
 
 ## 🧭 Engineering focus
 
-AI-powered applications, enterprise integrations, cloud deployment and secure software engineering.
-
----
-
-<p align="center"><em>Build. Learn. Improve. Repeat.</em></p>
+<img src="./assets/project-focus.svg" width="100%" alt="AI, enterprise integrations, cloud and security" />
