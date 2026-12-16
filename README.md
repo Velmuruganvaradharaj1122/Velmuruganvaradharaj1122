@@ -25,33 +25,27 @@ I build web applications, APIs and automation solutions, with a focus on practic
 
 ## ⚡ Technology toolkit
 
-<p>My core stack for building, integrating and shipping software.</p>
+<img src="./assets/toolkit-header.svg" width="100%" alt="Technology toolkit — 15 technologies across four core domains" />
 
 <table width="100%">
-<tr>
-<td width="50%" valign="top" align="center">
-<h3>Frontend</h3>
-<p><img src="https://skillicons.dev/icons?i=react&amp;theme=dark" alt="react" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=typescript&amp;theme=dark" alt="typescript" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=javascript&amp;theme=dark" alt="javascript" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=tailwindcss&amp;theme=dark" alt="tailwindcss" width="46" height="46" /></p>
-<p><sub>React · TypeScript · JavaScript · Tailwind CSS</sub></p>
-</td>
-<td width="50%" valign="top" align="center">
-<h3>Backend</h3>
-<p><img src="https://skillicons.dev/icons?i=python&amp;theme=dark" alt="python" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" alt="fastapi" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=nodejs&amp;theme=dark" alt="nodejs" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=express&amp;theme=dark" alt="express" width="46" height="46" /></p>
-<p><sub>Python · FastAPI · Node.js · Express</sub></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top" align="center">
-<h3>Databases</h3>
-<p><img src="https://skillicons.dev/icons?i=mysql&amp;theme=dark" alt="mysql" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=postgresql&amp;theme=dark" alt="postgresql" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=mongodb&amp;theme=dark" alt="mongodb" width="46" height="46" /></p>
-<p><sub>MySQL · PostgreSQL · MongoDB</sub></p>
-</td>
-<td width="50%" valign="top" align="center">
-<h3>Engineering</h3>
-<p><img src="https://skillicons.dev/icons?i=git&amp;theme=dark" alt="git" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=github&amp;theme=dark" alt="github" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=docker&amp;theme=dark" alt="docker" width="46" height="46" /> &nbsp; <img src="https://skillicons.dev/icons?i=figma&amp;theme=dark" alt="figma" width="46" height="46" /></p>
-<p><sub>Git · GitHub · Docker · Figma</sub></p>
-</td>
-</tr>
+<tr><td width="50%" align="center" valign="top">
+<p><img src="https://img.shields.io/badge/01%20%C2%B7%20FRONTEND-22d3ee?style=flat-square&amp;labelColor=101827" alt="01 / FRONTEND" /></p>
+<p><strong>Interfaces &amp; experiences</strong></p>
+<table><tr><td align="center"><img src="https://skillicons.dev/icons?i=react&amp;theme=dark" width="44" height="44" alt="React" /><br/><sub>React</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=typescript&amp;theme=dark" width="44" height="44" alt="TypeScript" /><br/><sub>TypeScript</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=javascript&amp;theme=dark" width="44" height="44" alt="JavaScript" /><br/><sub>JavaScript</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=tailwindcss&amp;theme=dark" width="44" height="44" alt="Tailwind CSS" /><br/><sub>Tailwind CSS</sub></td></tr></table>
+</td><td width="50%" align="center" valign="top">
+<p><img src="https://img.shields.io/badge/02%20%C2%B7%20BACKEND-a78bfa?style=flat-square&amp;labelColor=101827" alt="02 / BACKEND" /></p>
+<p><strong>APIs &amp; application logic</strong></p>
+<table><tr><td align="center"><img src="https://skillicons.dev/icons?i=python&amp;theme=dark" width="44" height="44" alt="Python" /><br/><sub>Python</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=fastapi&amp;theme=dark" width="44" height="44" alt="FastAPI" /><br/><sub>FastAPI</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=nodejs&amp;theme=dark" width="44" height="44" alt="Node.js" /><br/><sub>Node.js</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=express&amp;theme=dark" width="44" height="44" alt="Express" /><br/><sub>Express</sub></td></tr></table>
+</td></tr>
+<tr><td width="50%" align="center" valign="top">
+<p><img src="https://img.shields.io/badge/03%20%C2%B7%20DATA-34d399?style=flat-square&amp;labelColor=101827" alt="03 / DATA" /></p>
+<p><strong>Storage &amp; persistence</strong></p>
+<table><tr><td align="center"><img src="https://skillicons.dev/icons?i=mysql&amp;theme=dark" width="44" height="44" alt="MySQL" /><br/><sub>MySQL</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=postgresql&amp;theme=dark" width="44" height="44" alt="PostgreSQL" /><br/><sub>PostgreSQL</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=mongodb&amp;theme=dark" width="44" height="44" alt="MongoDB" /><br/><sub>MongoDB</sub></td></tr></table>
+</td><td width="50%" align="center" valign="top">
+<p><img src="https://img.shields.io/badge/04%20%C2%B7%20ENGINEERING-fbbf24?style=flat-square&amp;labelColor=101827" alt="04 / ENGINEERING" /></p>
+<p><strong>Design &amp; delivery</strong></p>
+<table><tr><td align="center"><img src="https://skillicons.dev/icons?i=git&amp;theme=dark" width="44" height="44" alt="Git" /><br/><sub>Git</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=github&amp;theme=dark" width="44" height="44" alt="GitHub" /><br/><sub>GitHub</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=docker&amp;theme=dark" width="44" height="44" alt="Docker" /><br/><sub>Docker</sub></td><td align="center"><img src="https://skillicons.dev/icons?i=figma&amp;theme=dark" width="44" height="44" alt="Figma" /><br/><sub>Figma</sub></td></tr></table>
+</td></tr>
 </table>
 
 ## 🚀 Featured personal projects
