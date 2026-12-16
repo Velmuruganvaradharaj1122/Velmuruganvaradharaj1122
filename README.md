@@ -25,7 +25,7 @@ I build web applications, APIs and automation solutions, with a focus on practic
 
 ## ⚡ Technology toolkit
 
-<img src="./assets/toolkit-header.svg" width="100%" alt="Technology toolkit — 15 technologies across four core domains" />
+<img src="./assets/toolkit-3d.svg" width="100%" alt="Animated isometric technology dashboard with four engineering domains" />
 
 <table width="100%">
 <tr><td width="50%" align="center" valign="top">
