@@ -41,29 +41,7 @@ I build web applications and APIs that help teams automate routine work. I use R
 <img src="./assets/profile/repos.svg" width="100%" alt="Selected projects" />
 
 <!-- PINNED_PROJECTS:START -->
-<p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122/Shopping-Cart-Application"><img src="./assets/profile/project-Shopping-Cart-Application.svg" width="100%" alt="Shopping Cart — JavaScript. Browse products and see the cart total change as you update quantities." /></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122/Movie_search_app"><img src="./assets/profile/project-Movie_search_app.svg" width="100%" alt="Movie Search — JavaScript. Search by title to see a film’s poster, release year and plot." /></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122/WEALTHWISE"><img src="./assets/profile/project-WEALTHWISE.svg" width="100%" alt="Wealthwise — TypeScript. Record expenses and review your spending in one place." /></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122/Portfolio"><img src="./assets/profile/project-Portfolio.svg" width="100%" alt="Portfolio — HTML. Explore my work, web development services and contact information." /></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122/word_game_python"><img src="./assets/profile/project-word_game_python.svg" width="100%" alt="Word Game — Python. Play a word puzzle with a random selection from a dictionary." /></a>
-</p>
-
-<p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122/Memory_game"><img src="./assets/profile/project-Memory_game.svg" width="100%" alt="Memory Game — JavaScript. Find matching pairs in a shuffled deck of cards." /></a>
-</p>
+<p align="center">Pin repositories on GitHub to feature them here.</p>
 <!-- PINNED_PROJECTS:END -->
 
 <p align="center">
@@ -73,7 +51,7 @@ I build web applications and APIs that help teams automate routine work. I use R
 <img src="./assets/profile/activity.svg" width="100%" alt="GitHub activity" />
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="71 contributions in the year ending 2026-12-17." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="72 contributions in the year ending 2026-12-17." /></a>
 </p>
 
 <p align="center">
