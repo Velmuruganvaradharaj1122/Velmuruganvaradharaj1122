@@ -51,7 +51,7 @@ I build web applications and APIs that help teams automate routine work. I use R
 <img src="./assets/profile/activity.svg" width="100%" alt="GitHub activity" />
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="72 contributions in the year ending 2026-12-17." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="73 contributions in the year ending 2026-12-17." /></a>
 </p>
 
 <p align="center">
