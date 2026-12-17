@@ -1,11 +1,9 @@
-<p align="center">
-  <img src="./assets/developer-workspace.svg" alt="Illustrated developer workspace — Velmurugan V" width="100%" />
-</p>
+<img src="./assets/velmurugan-dusk.png" width="100%" alt="Velmurugan V. — Software engineer working on full-stack development, AI and automation" />
 
 <p align="center">
-<a href="https://www.linkedin.com/in/velmuruganv11/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&amp;logo=linkedin&amp;logoColor=white" /></a>
-<a href="https://github.com/Velmuruganvaradharaj1122/Portfolio"><img alt="Portfolio" src="https://img.shields.io/badge/Portfolio-7C3AED?style=for-the-badge&amp;logo=vercel&amp;logoColor=white" /></a>
-<a href="https://github.com/Velmuruganvaradharaj1122"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white" /></a>
+  <a href="https://www.linkedin.com/in/velmuruganv11/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Velmuruganvaradharaj1122/Portfolio"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://github.com/Velmuruganvaradharaj1122"><strong>GitHub</strong></a>
 </p>
 
 ## ☕ About me
