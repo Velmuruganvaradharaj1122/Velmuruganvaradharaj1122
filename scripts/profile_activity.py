@@ -61,6 +61,25 @@ def api_calendar():
     return cal['totalContributions'], days
 
 
+def pinned_repositories():
+    query = """query($login: String!) {
+      user(login: $login) {
+        pinnedItems(first: 6, types: REPOSITORY) {
+          nodes { ... on Repository {
+            name nameWithOwner url description
+            primaryLanguage { name }
+          } }
+        }
+      }
+    }"""
+    payload = json.dumps({'query': query, 'variables': {'login': LOGIN}}).encode()
+    result = json.loads(fetch('https://api.github.com/graphql', payload))
+    if result.get('errors') or not result.get('data', {}).get('user'):
+        raise ValueError('GitHub did not return the pinned repositories')
+    nodes = result['data']['user']['pinnedItems']['nodes']
+    return [repo for repo in nodes if repo and repo.get('nameWithOwner')]
+
+
 def validate(total, days):
     if not 365 <= len(days) <= 372 or (max(days) - min(days)).days + 1 != len(days):
         raise ValueError('Missing calendar days')
@@ -91,7 +110,7 @@ def replace_one(text, pattern, value):
     return result
 
 
-def render(total, days, repos, followers):
+def render(total, days, repos, followers, pinned=None):
     last = max(days)
     active = sum(level > 0 for level in days.values())
     heat_path, stats_path = ASSETS / 'calendar.svg', ASSETS / 'stats.svg'
@@ -120,18 +139,60 @@ def render(total, days, repos, followers):
     for svg in [heat_svg, stats]:
         ElementTree.fromstring(svg)
     md = readme_path.read_text(encoding='utf8')
+    generated = {heat_path: heat_svg, stats_path: stats, readme_path: md}
+    if pinned is not None:
+        project_cards = []
+        for repo in pinned:
+            name = repo['name']
+            full_name = repo['nameWithOwner']
+            language = (repo.get('primaryLanguage') or {}).get('name') or 'Software project'
+            description = (repo.get('description') or 'A pinned project from my GitHub profile.').strip()
+            description = re.sub(r'\s+', ' ', description)
+            slug = re.sub(r'[^A-Za-z0-9_.-]+', '-', name).strip('-.')[:80] or 'repository'
+            card_path = ASSETS / f'project-{slug}.svg'
+            safe_name = ElementTree.escape(name) if hasattr(ElementTree, 'escape') else name
+            from xml.sax.saxutils import escape
+            safe_name, safe_description, safe_language = map(escape, (name, description, language))
+            color = '#add995' if len(name) % 2 else '#89ceff'
+            card = (f'<svg xmlns="http://www.w3.org/2000/svg" width="620" height="106" viewBox="0 0 620 106">'
+                    f'<path d="M3 0h614v3h3v100h-3v3h-614v-3h-3v-100h3Z" fill="#334755"/>'
+                    f'<path d="M4 1h612v3h3v98h-3v3h-612v-3h-3v-98h3Z" fill="#101b26"/>'
+                    f'<circle cx="24" cy="24" r="6" fill="{color}"/>'
+                    f'<text x="44" y="31" fill="#60f6db" font-family="Consolas,Menlo,monospace" font-weight="700" font-size="18">{safe_name}</text>'
+                    f'<text x="600" y="32" fill="#89ceff" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="22" text-anchor="end">↗</text>'
+                    f'<text x="18" y="60" fill="#d7eafa" font-family="Segoe UI,Arial,sans-serif" font-weight="500" font-size="15">{safe_description[:75]}</text>'
+                    f'<rect x="19" y="80" width="9" height="9" fill="{color}"/>'
+                    f'<text x="38" y="90" fill="#aebfd4" font-family="Consolas,Menlo,monospace" font-size="14">{safe_language}</text></svg>')
+            ElementTree.fromstring(card)
+            generated[card_path] = card
+            project_cards.append(f'<p align="center">\n<a href="https://github.com/{full_name}"><img src="./assets/profile/{card_path.name}" width="100%" alt="{safe_name} — {safe_language}. {safe_description}" /></a>\n</p>')
+        section = '<!-- PINNED_PROJECTS:START -->\n' + ('\n\n'.join(project_cards) if project_cards else '<p align="center">Pin repositories on GitHub to feature them here.</p>') + '\n<!-- PINNED_PROJECTS:END -->'
+        md, count = re.subn(r'<!-- PINNED_PROJECTS:START -->.*?<!-- PINNED_PROJECTS:END -->', lambda _: section, md, flags=re.S)
+        if count == 0:
+            anchor = '<img src="./assets/profile/repos.svg" width="100%" alt="Selected projects" />'
+            if anchor not in md:
+                raise ValueError('Missing featured-project section in README')
+            md = md.replace(anchor, anchor + '\n\n' + section, 1)
+        generated[readme_path] = md
     for name, alt in [('calendar', f'{total} contributions in the year ending {last}.'),
                       ('stats', f'{repos} public repositories, {followers} followers and {active} active days as of {last}.')]:
         start = f'<img src="./assets/profile/{name}.svg" width="100%" alt="'
         md = replace_one(md, re.escape(start) + '[^"]*"', start + alt + '"')
     md = replace_one(md, r'<sub>(?:Snapshot from|Last updated) [0-9]+ [A-Za-z]+ [0-9]{4}', f'<sub>Last updated {last:%d %B %Y}')
-    return {heat_path: heat_svg, stats_path: stats, readme_path: md}
+    generated[readme_path] = md
+    return generated
 
 
 if __name__ == '__main__':
     user = json.loads(fetch(f'https://api.github.com/users/{LOGIN}'))
     total, days = calendar()
-    files = render(total, days, user['public_repos'], user['followers'])
+    try:
+        pinned = pinned_repositories()
+        print(f"Found {len(pinned)} pinned repositories.")
+    except (OSError, KeyError, TypeError, ValueError) as error:
+        print(f"Keeping the current featured projects because pinned repositories could not be read: {error}")
+        pinned = None
+    files = render(total, days, user['public_repos'], user['followers'], pinned)
     for path, content in files.items():
         path.write_text(content, encoding='utf8', newline='\n')
     print(f"Through {max(days)}: {total} contributions, {sum(v > 0 for v in days.values())} active days, "

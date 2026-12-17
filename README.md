@@ -40,6 +40,7 @@ I build web applications and APIs that help teams automate routine work. I use R
 
 <img src="./assets/profile/repos.svg" width="100%" alt="Selected projects" />
 
+<!-- PINNED_PROJECTS:START -->
 <p align="center">
 <a href="https://github.com/Velmuruganvaradharaj1122/Shopping-Cart-Application"><img src="./assets/profile/project-Shopping-Cart-Application.svg" width="100%" alt="Shopping Cart — JavaScript. Browse products and see the cart total change as you update quantities." /></a>
 </p>
@@ -63,6 +64,7 @@ I build web applications and APIs that help teams automate routine work. I use R
 <p align="center">
 <a href="https://github.com/Velmuruganvaradharaj1122/Memory_game"><img src="./assets/profile/project-Memory_game.svg" width="100%" alt="Memory Game — JavaScript. Find matching pairs in a shuffled deck of cards." /></a>
 </p>
+<!-- PINNED_PROJECTS:END -->
 
 <p align="center">
 <img src="./assets/profile/divider.svg" width="100%" alt="" />

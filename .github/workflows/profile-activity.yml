@@ -30,12 +30,12 @@ jobs:
         run: python3 scripts/profile_activity.py
       - name: Publish changes
         run: |
-          git add -- assets/profile/calendar.svg assets/profile/stats.svg README.md
+          git add -- assets/profile/ README.md
           if git diff --cached --quiet; then
             echo "Profile is already current."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "Refresh profile activity and stats"
+          git commit -m "Refresh pinned projects and profile activity"
           git push origin HEAD:main
