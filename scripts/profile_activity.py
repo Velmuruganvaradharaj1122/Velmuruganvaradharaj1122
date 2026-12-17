@@ -1,5 +1,6 @@
 """Regenerate the profile graphics with the standard library and GitHub public data."""
 import json
+from html import escape as html_escape
 import os
 import re
 import time
@@ -150,9 +151,9 @@ def render(total, days, repos, followers, pinned=None):
             description = re.sub(r'\s+', ' ', description)
             slug = re.sub(r'[^A-Za-z0-9_.-]+', '-', name).strip('-.')[:80] or 'repository'
             card_path = ASSETS / f'project-{slug}.svg'
-            safe_name = ElementTree.escape(name) if hasattr(ElementTree, 'escape') else name
             from xml.sax.saxutils import escape
-            safe_name, safe_description, safe_language = map(escape, (name, description, language))
+            safe_name, safe_language = map(escape, (name, language))
+            card_description = escape(description[:72])
             color = '#add995' if len(name) % 2 else '#89ceff'
             card = (f'<svg xmlns="http://www.w3.org/2000/svg" width="620" height="106" viewBox="0 0 620 106">'
                     f'<path d="M3 0h614v3h3v100h-3v3h-614v-3h-3v-100h3Z" fill="#334755"/>'
@@ -160,12 +161,12 @@ def render(total, days, repos, followers, pinned=None):
                     f'<circle cx="24" cy="24" r="6" fill="{color}"/>'
                     f'<text x="44" y="31" fill="#60f6db" font-family="Consolas,Menlo,monospace" font-weight="700" font-size="18">{safe_name}</text>'
                     f'<text x="600" y="32" fill="#89ceff" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="22" text-anchor="end">↗</text>'
-                    f'<text x="18" y="60" fill="#d7eafa" font-family="Segoe UI,Arial,sans-serif" font-weight="500" font-size="15">{safe_description[:75]}</text>'
+                    f'<text x="18" y="60" fill="#d7eafa" font-family="Segoe UI,Arial,sans-serif" font-weight="500" font-size="15">{card_description}</text>'
                     f'<rect x="19" y="80" width="9" height="9" fill="{color}"/>'
                     f'<text x="38" y="90" fill="#aebfd4" font-family="Consolas,Menlo,monospace" font-size="14">{safe_language}</text></svg>')
             ElementTree.fromstring(card)
             generated[card_path] = card
-            project_cards.append(f'<p align="center">\n<a href="https://github.com/{full_name}"><img src="./assets/profile/{card_path.name}" width="100%" alt="{safe_name} — {safe_language}. {safe_description}" /></a>\n</p>')
+            project_cards.append(f'<p align="center">\n<a href="https://github.com/{html_escape(full_name, quote=True)}"><img src="./assets/profile/{card_path.name}" width="100%" alt="{html_escape(name, quote=True)} — {html_escape(language, quote=True)}. {html_escape(description, quote=True)}" /></a>\n</p>')
         section = '<!-- PINNED_PROJECTS:START -->\n' + ('\n\n'.join(project_cards) if project_cards else '<p align="center">Pin repositories on GitHub to feature them here.</p>') + '\n<!-- PINNED_PROJECTS:END -->'
         md, count = re.subn(r'<!-- PINNED_PROJECTS:START -->.*?<!-- PINNED_PROJECTS:END -->', lambda _: section, md, flags=re.S)
         if count == 0:
@@ -197,3 +198,4 @@ if __name__ == '__main__':
         path.write_text(content, encoding='utf8', newline='\n')
     print(f"Through {max(days)}: {total} contributions, {sum(v > 0 for v in days.values())} active days, "
           f"{user['public_repos']} public repositories, {user['followers']} followers.")
+
