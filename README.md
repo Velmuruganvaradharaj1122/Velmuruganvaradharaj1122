@@ -71,7 +71,7 @@ I build web applications and APIs that help teams automate routine work. I use R
 <img src="./assets/profile/activity.svg" width="100%" alt="GitHub activity" />
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="69 public contributions in the year ending 2026-12-17." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="70 contributions in the year ending 2026-12-17." /></a>
 </p>
 
 <p align="center">
@@ -79,7 +79,7 @@ I build web applications and APIs that help teams automate routine work. I use R
 </p>
 
 <p align="center">
-<sub>Snapshot from 17 December 2026 &nbsp; · &nbsp; <a href="https://github.com/Velmuruganvaradharaj1122">View current GitHub activity</a></sub>
+<sub>Last updated 17 December 2026 &nbsp; · &nbsp; <a href="https://github.com/Velmuruganvaradharaj1122">View current GitHub activity</a></sub>
 </p>
 
 <img src="./assets/profile/focus.svg" width="100%" alt="Engineering focus" />
