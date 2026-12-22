@@ -78,15 +78,15 @@ const velmurugan = {
 <img src="./assets/profile/activity.svg" width="100%" alt="GitHub activity" />
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="73 contributions in the year ending 2026-12-20." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="104 contributions in the year ending 2026-12-22." /></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122"><img src="./assets/profile/stats.svg" width="100%" alt="40 public repositories, 7 followers and 15 active days as of 2026-12-20." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122"><img src="./assets/profile/stats.svg" width="100%" alt="42 public repositories, 7 followers and 17 active days as of 2026-12-22." /></a>
 </p>
 
 <p align="center">
-<sub>Last updated 20 December 2026 &nbsp; · &nbsp; <a href="https://github.com/Velmuruganvaradharaj1122">View current GitHub activity</a></sub>
+<sub>Last updated 22 December 2026 &nbsp; · &nbsp; <a href="https://github.com/Velmuruganvaradharaj1122">View current GitHub activity</a></sub>
 </p>
 
 <img align="left" src="./assets/profile/runner.svg" width="42" alt="" />
