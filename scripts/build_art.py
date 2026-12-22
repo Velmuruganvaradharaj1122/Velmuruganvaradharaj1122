@@ -3,8 +3,9 @@ import math
 import re
 from pathlib import Path
 
-from pixel_room import mug, room, runner, status_bar
-from art3d import AMBER, BG, BLUE, EDGE, MONO, PURPLE, SANS, TEAL, TEXT, n, shade, spinning_cube, svg, text
+from pixel_room import mug, runner
+from art3d import AMBER, BG, BLUE, PURPLE, SANS, TEAL, TEXT, shade, svg, text
+from pixel_cards import button, grid_button, icon, lights
 
 ASSETS = Path(__file__).resolve().parents[1] / 'assets/profile'
 TECH = [('Languages and interfaces', TEAL, [
@@ -76,37 +77,12 @@ def tech_section():
     return '\n\n'.join(out)
 
 
-def header(title, color):
-    css, cube = spinning_cube(30, 28, 17, color, 2.4)
-    css += '@keyframes run{from{transform:translateX(0)}to{transform:translateX(var(--w))}}.u{animation:run 4s ease-in-out infinite alternate}'
-    start = 66 + len(title) * 14.5 + 24
-    layers = ''.join(text(62 + k, 36 + k, title, shade(color, .35), 25, MONO, 700) for k in (3, 2, 1))
-    body = (cube + layers + text(62, 36, title, color, 25, MONO, 700)
-            + f'<path d="M{n(start)} 28H866" stroke="{EDGE}" stroke-width="3"/>'
-            f'<rect class="u" style="--w:{n(850 - start)}px" x="{n(start)}" y="22" width="13" height="13" fill="{color}"/>')
-    return svg(880, 56, body, css, title)
-
-
-def divider():
-    css, body = '', ''
-    for i, color in enumerate([BLUE, TEAL, AMBER, TEAL, BLUE]):
-        c, cube = spinning_cube(384 + 28 * i, 15, 8, color, 2.4 + .3 * i, 20, f'c{i}_')
-        css, body = css + c, body + cube
-    return svg(880, 30, f'<path d="M0 15H350M530 15H880" stroke="{EDGE}" stroke-width="2"/>' + body, css)
-
-
-def button(icon, label, color, width):
-    css = '@keyframes push{0%,70%,100%{transform:translate(0,0)}80%{transform:translate(3px,3px)}}.v{animation:push 4s ease-in-out infinite}'
-    body = (f'<path d="M7 7h{width - 10}v36H7Z" fill="{shade(color, .35)}"/><g class="v"><path d="M2 2h{width - 10}v36H2Z" fill="#12253c" stroke="{color}" stroke-width="2"/>'
-            + text(16, 26, icon, color, 16, MONO, 700) + text(16 + 10 * len(icon) + 10, 26, label, TEXT, 16, SANS, 600) + '</g>')
-    return svg(width, 46, body, css, label)
-
-
 if __name__ == '__main__':
-    art = {'room': room(), 'runner': runner(), 'mug': mug(), 'status': status_bar(), 'divider': divider(),
-           'tech': header('Tech stack', PURPLE), 'repos': header('Selected projects', '#fcbb7f'), 'activity': header('GitHub activity', TEAL),
-           'btn-linkedin': button('in', 'LinkedIn', BLUE, 134), 'btn-github': button('{}', 'Repositories', AMBER, 162),
-           'btn-demo': button('▶', 'Live demo', TEAL, 142), 'btn-code': button('</>', 'Code', PURPLE, 122)}
+    art = {'runner': runner(), 'mug': mug(), 'divider': lights(),
+           'icon-tech': icon('keys'), 'icon-projects': icon('folder'), 'icon-activity': icon('plant'),
+           'btn-linkedin': button('LINKEDIN', BLUE, 'person'), 'btn-github': button('REPOSITORIES', AMBER, 'book'),
+           'tile-demo': grid_button('DEMO', TEAL, 'play', 42), 'tile-code': grid_button('CODE', PURPLE, 'code', 42),
+           'tile-code-wide': grid_button('CODE', PURPLE, 'code', 84)}
     art.update({f'mini-{slug}': mini_logo(slug, name, i) for i, (slug, name) in enumerate(
         [('python', 'Python'), ('typescript', 'TypeScript'), ('react', 'React'), ('fastapi', 'FastAPI')])})
     order = [(slug, name, color) for _, color, items in TECH for slug, name, _ in items]

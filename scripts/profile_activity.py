@@ -4,25 +4,33 @@ from html import escape as html_escape
 import os
 import re
 import time
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
-from art3d import AMBER, BLUE, CORAL, PURPLE, TEAL, calendar_card, project_card, stats_card
+from art3d import AMBER, BLUE, CORAL, PURPLE, TEAL
+from pixel_cards import calendar_card, project_card, stats_card
+from pixel_room import phase_at, room, status_bar
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets/profile'
 LOGIN = os.getenv('GITHUB_REPOSITORY_OWNER', 'Velmuruganvaradharaj1122')
 COLORS = ['#23334a', '#245863', '#258e86', '#4bceb0', '#9cffe0']
-# Shown until repositories are pinned on GitHub.
-FEATURED = [
-    {'name': 'Know_You', 'description': 'A browser-based digital city simulator with community chat and interactive 3D assets.',
-     'primaryLanguage': {'name': 'TypeScript'}},
-    {'name': 'Digital-seller', 'description': 'Responsive handloom saree storefront with search, filters, cart, wishlist and a browser-local admin demo.',
-     'primaryLanguage': {'name': 'JavaScript'}},
+# Finished projects, three per row: repository, title (13 letters at most), description, language, scene, live page.
+PAGES = 'https://velmuruganvaradharaj1122.github.io/'
+PROJECTS = [
+    ('Know_You', 'KNOW YOU', 'Your GitHub and LinkedIn network as an interactive 3D city.', 'TypeScript', 'city', PAGES + 'Know_You/'),
+    ('Digital-seller', 'SAREE STORE', 'Handloom saree shop with filters, cart, wishlist and admin demo.', 'JavaScript', 'shop', PAGES + 'Digital-seller/'),
+    ('Chatbot_ai', 'CHATBOT', 'Chat assistant with voice input, dark mode and chat export.', 'JavaScript', 'chat', PAGES + 'Chatbot_ai/bot.html'),
+    ('Memory_game', 'MEMORY GAME', 'Flip and match the cards in a quick, responsive browser game.', 'JavaScript', 'memory', PAGES + 'Memory_game/'),
+    ('Todo_app', 'MONEY TRACKER', 'Track income, expenses and balance, saved in your browser.', 'JavaScript', 'money', PAGES + 'Todo_app/'),
+    ('Movie_search_app', 'MOVIE SEARCH', 'Search films, open the details and keep your favourites.', 'React', 'movie', None),
+    ('Shopping-Cart-Application', 'SHOPPING CART', 'Product list and cart with quantities and live totals.', 'React', 'cart', None),
+    ('Digital-clock', 'DIGITAL CLOCK', 'A clean clock that updates every second.', 'JavaScript', 'clock', None),
+    ('word_game_python', 'WORD GAME', 'Guess the hidden word in the terminal with colour hints.', 'Python', 'words', None),
 ]
-LIVE_DEMOS = {name: f'https://velmuruganvaradharaj1122.github.io/{name}/' for name in ['Know_You', 'Digital-seller']}
+INDIA = timezone(timedelta(hours=5, minutes=30))
 LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
 
 
@@ -72,23 +80,23 @@ def api_calendar():
     return cal['totalContributions'], days
 
 
-def pinned_repositories():
-    query = """query($login: String!) {
-      user(login: $login) {
-        pinnedItems(first: 6, types: REPOSITORY) {
-          nodes { ... on Repository {
-            name nameWithOwner url description
-            primaryLanguage { name }
-          } }
-        }
-      }
-    }"""
-    payload = json.dumps({'query': query, 'variables': {'login': LOGIN}}).encode()
-    result = json.loads(fetch('https://api.github.com/graphql', payload))
-    if result.get('errors') or not result.get('data', {}).get('user'):
-        raise ValueError('GitHub did not return the pinned repositories')
-    nodes = result['data']['user']['pinnedItems']['nodes']
-    return [repo for repo in nodes if repo and repo.get('nameWithOwner')]
+def latest_commit():
+    """The newest commit a person made in one of the listed projects."""
+    fields = """{ nameWithOwner defaultBranchRef { target { ... on Commit { history(first: 10) { nodes {
+        messageHeadline committedDate author { name } } } } } } }"""
+    query = 'query { ' + ' '.join(f'r{i}: repository(owner: "{LOGIN}", name: "{project[0]}") {fields}' for i, project in enumerate(PROJECTS)) + ' }'
+    result = json.loads(fetch('https://api.github.com/graphql', json.dumps({'query': query}).encode()))
+    found = []
+    for index, project in enumerate(PROJECTS):
+        repo = (result.get('data') or {}).get(f'r{index}') or {}
+        for commit in (((repo.get('defaultBranchRef') or {}).get('target') or {}).get('history') or {}).get('nodes', []):
+            if '[bot]' not in (commit['author'].get('name') or '') and not commit['messageHeadline'].startswith('Merge '):
+                found.append((commit['committedDate'], project[0], commit['messageHeadline']))
+                break
+    if not found:
+        raise ValueError('GitHub did not return any project commits')
+    newest = max(found, key=lambda item: datetime.fromisoformat(item[0].replace('Z', '+00:00')))
+    return {'repo': newest[1], 'message': newest[2]}
 
 
 def validate(total, days):
@@ -121,7 +129,7 @@ def replace_one(text, pattern, value):
     return result
 
 
-def render(total, days, repos, followers, pinned=None):
+def render(total, days, repos, followers, commit, now):
     last = max(days)
     active = sum(level > 0 for level in days.values())
     for value in [repos, followers, active]:
@@ -131,42 +139,44 @@ def render(total, days, repos, followers, pinned=None):
     readme_path = ROOT / 'README.md'
     heat_svg = calendar_card(total, days, COLORS)
     stats = stats_card([(repos, 'Public repositories'), (followers, 'Followers'), (active, 'Active days')])
-    for svg in [heat_svg, stats]:
+    week = [days.get(last - timedelta(days=6 - i), 0) for i in range(7)]
+    project = next(item for item in PROJECTS if item[0] == commit['repo'])
+    state = {**commit, 'title': project[1].title(), 'phase': phase_at(now.hour), 'week': week, 'awake': days.get(now.date(), 0) > 0}
+    scene, status = room(state), status_bar(state)
+    for svg in [heat_svg, stats, scene, status]:
         ElementTree.fromstring(svg)
     md = readme_path.read_text(encoding='utf8')
-    generated = {heat_path: heat_svg, stats_path: stats, readme_path: md}
-    if pinned is not None:
-        project_cards = []
-        for index, repo in enumerate(pinned or FEATURED):
-            name = repo['name']
-            url = html_escape(f"https://github.com/{repo.get('nameWithOwner') or LOGIN + '/' + name}", quote=True)
-            language = (repo.get('primaryLanguage') or {}).get('name') or 'Software project'
-            description = (repo.get('description') or 'A pinned project from my GitHub profile.').strip()
-            description = re.sub(r'\s+', ' ', description)
-            slug = re.sub(r'[^A-Za-z0-9_.-]+', '-', name).strip('-.')[:80] or 'repository'
-            card_path = ASSETS / f'project-{slug}.svg'
-            card = project_card(name, description, language, [TEAL, AMBER, BLUE, CORAL, PURPLE][index % 5])
+    generated = {heat_path: heat_svg, stats_path: stats, readme_path: md, ASSETS / 'room.svg': scene, ASSETS / 'status.svg': status,
+                 ASSETS / 'live.json': json.dumps(commit, indent=2) + '\n'}
+    rows = []
+    for start in range(0, len(PROJECTS), 3):
+        tiles, buttons = [], []
+        for index, (repo, title, description, language, view, live) in enumerate(PROJECTS[start:start + 3], start):
+            code = f'https://github.com/{LOGIN}/{repo}'
+            card = project_card(title, description, language, [TEAL, AMBER, BLUE, CORAL, PURPLE][index % 5], view, bool(live))
             ElementTree.fromstring(card)
-            generated[card_path] = card
-            buttons = f'<a href="{url}"><img src="./assets/profile/btn-code.svg" alt="{html_escape(name)} code" /></a>'
-            if name in LIVE_DEMOS and (repo.get('nameWithOwner') or LOGIN + '/').split('/')[0].lower() == LOGIN.lower():
-                buttons = (f'<a href="{LIVE_DEMOS[name]}"><img src="./assets/profile/btn-demo.svg" '
-                           f'alt="{html_escape(name)} live demo" /></a> &nbsp; ' + buttons)
-            project_cards.append(f'<p align="center">\n<a href="{url}"><img src="./assets/profile/{card_path.name}" width="100%" '
-                                 f'alt="{html_escape(name + ": " + description, quote=True)}" /></a>\n<br/>{buttons}\n</p>')
-        section = '<!-- PINNED_PROJECTS:START -->\n' + '\n\n'.join(project_cards) + '\n<!-- PINNED_PROJECTS:END -->'
-        md, count = re.subn(r'<!-- PINNED_PROJECTS:START -->.*?<!-- PINNED_PROJECTS:END -->', lambda _: section, md, flags=re.S)
-        if count == 0:
-            anchor = '<img src="./assets/profile/repos.svg" width="100%" alt="Selected projects" />'
-            if anchor not in md:
-                raise ValueError('Missing featured-project section in README')
-            md = md.replace(anchor, anchor + '\n\n' + section, 1)
-        generated[readme_path] = md
+            path = ASSETS / f'project-{repo}.svg'
+            generated[path] = card
+            alt = html_escape(f'{title.title()}: {description}', quote=True)
+            tiles.append(f'<a href="{live or code}"><img src="./assets/profile/{path.name}" width="32%" alt="{alt}" /></a>')
+            if live:
+                buttons.append(f'<a href="{live}"><img src="./assets/profile/tile-demo.svg" width="16%" alt="{title.title()} live demo" /></a>'
+                               f'<a href="{code}"><img src="./assets/profile/tile-code.svg" width="16%" alt="{title.title()} code" /></a>')
+            else:
+                buttons.append(f'<a href="{code}"><img src="./assets/profile/tile-code-wide.svg" width="32%" alt="{title.title()} code" /></a>')
+        rows.append('<p align="center">\n' + '\n'.join(tiles) + '\n<br/>\n' + '\n'.join(buttons) + '\n</p>')
+    section = '<!-- PROJECTS:START -->\n' + '\n\n'.join(rows) + '\n<!-- PROJECTS:END -->'
+    md, count = re.subn(r'<!-- (PINNED_)?PROJECTS:START -->.*?<!-- (PINNED_)?PROJECTS:END -->', lambda _: section, md, flags=re.S)
+    if count != 1:
+        raise ValueError('Missing project section in README')
     for name, alt in [('calendar', f'{total} contributions in the year ending {last}.'),
                       ('stats', f'{repos} public repositories, {followers} followers and {active} active days as of {last}.')]:
         start = f'<img src="./assets/profile/{name}.svg" width="100%" alt="'
         md = replace_one(md, re.escape(start) + '[^"]*"', start + alt + '"')
     md = replace_one(md, r'<sub>(?:Snapshot from|Last updated) [0-9]+ [A-Za-z]+ [0-9]{4}', f'<sub>Last updated {last:%d %B %Y}')
+    link = project[5] or f'https://github.com/{LOGIN}/{project[0]}'
+    bar = f'<a href="{link}"><img align="right" src="./assets/profile/status.svg" width="400" alt="Working on {html_escape(project[1].title())}" /></a>'
+    md = replace_one(md, r'<a href="[^"]*"><img align="right" src="\./assets/profile/status\.svg"[^>]*></a>', bar)
     generated[readme_path] = md
     return generated
 
@@ -175,12 +185,11 @@ if __name__ == '__main__':
     user = json.loads(fetch(f'https://api.github.com/users/{LOGIN}'))
     total, days = calendar()
     try:
-        pinned = pinned_repositories()
-        print(f"Found {len(pinned)} pinned repositories.")
+        commit = latest_commit()
     except (OSError, KeyError, TypeError, ValueError) as error:
-        print(f"Keeping the current featured projects because pinned repositories could not be read: {error}")
-        pinned = None
-    files = render(total, days, user['public_repos'], user['followers'], pinned)
+        print(f'Keeping the last known commit: {error}')
+        commit = json.loads((ASSETS / 'live.json').read_text(encoding='utf8'))
+    files = render(total, days, user['public_repos'], user['followers'], commit, datetime.now(INDIA))
     for path, content in files.items():
         path.write_text(content, encoding='utf8', newline='\n')
     print(f"Through {max(days)}: {total} contributions, {sum(v > 0 for v in days.values())} active days, "

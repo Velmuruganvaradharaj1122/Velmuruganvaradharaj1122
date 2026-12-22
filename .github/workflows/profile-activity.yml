@@ -2,7 +2,11 @@ name: Refresh profile activity
 
 on:
   schedule:
-    - cron: '47 0 * * *'  # 06:17 India Standard Time
+    # India Standard Time: early morning, daytime, evening and night
+    - cron: '47 0 * * *'   # 06:17
+    - cron: '7 3 * * *'    # 08:37
+    - cron: '47 11 * * *'  # 17:17
+    - cron: '47 13 * * *'  # 19:17
   workflow_dispatch:
   push:
     branches: [main]
