@@ -98,7 +98,7 @@ const velmurugan = {
 ### <img src="./assets/profile/icon-activity.svg" width="50" alt="" /> GitHub Activity
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="105 contributions in the year ending 2026-12-22." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="106 contributions in the year ending 2026-12-22." /></a>
 </p>
 
 <p align="center">
