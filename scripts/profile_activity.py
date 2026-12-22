@@ -9,10 +9,20 @@ from pathlib import Path
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
+from art3d import AMBER, BLUE, CORAL, PURPLE, TEAL, calendar_card, project_card, stats_card
+
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets/profile'
 LOGIN = os.getenv('GITHUB_REPOSITORY_OWNER', 'Velmuruganvaradharaj1122')
 COLORS = ['#23334a', '#245863', '#258e86', '#4bceb0', '#9cffe0']
+# Shown until repositories are pinned on GitHub.
+FEATURED = [
+    {'name': 'Know_You', 'description': 'A browser-based digital city simulator with community chat and interactive 3D assets.',
+     'primaryLanguage': {'name': 'TypeScript'}},
+    {'name': 'Digital-seller', 'description': 'Responsive handloom saree storefront with search, filters, cart, wishlist and a browser-local admin demo.',
+     'primaryLanguage': {'name': 'JavaScript'}},
+]
+LIVE_DEMOS = {name: f'https://velmuruganvaradharaj1122.github.io/{name}/' for name in ['Know_You', 'Digital-seller']}
 LEVELS = ['NONE', 'FIRST_QUARTILE', 'SECOND_QUARTILE', 'THIRD_QUARTILE', 'FOURTH_QUARTILE']
 
 
@@ -114,60 +124,37 @@ def replace_one(text, pattern, value):
 def render(total, days, repos, followers, pinned=None):
     last = max(days)
     active = sum(level > 0 for level in days.values())
-    heat_path, stats_path = ASSETS / 'calendar.svg', ASSETS / 'stats.svg'
-    readme_path = ROOT / 'README.md'
-    heat = heat_path.read_text(encoding='utf8').split('</text>', 2)
-    header = replace_one(heat[0], r'>[\d,]+ contributions?$', f'>{total} contributions')
-    end = replace_one(heat[1], '>Year ending [^<]+$', '>Year ending '+last.strftime('%d %b %Y'))
-    parts = [header, '</text>', end, '</text>']
-    offset = (min(days).weekday() + 1) % 7
-    columns = (len(days) + offset + 6) // 7
-    step = 830 / columns
-    for day, level in sorted(days.items()):
-        col, row = divmod((day - min(days)).days + offset, 7)
-        x = 25 + col * step
-        if day.day == 1 and x < 843:
-            parts.append(f'<text x="{x:.1f}" y="72" fill="#adbeda" font-family="Segoe UI,Arial,sans-serif" font-size="13">{day:%b}</text>')
-        parts.append(f'<rect x="{x:.1f}" y="{84+16*row}" width="12.5" height="12.5" fill="{COLORS[level]}"/>')
-    heat_svg = ''.join(parts) + '</svg>'
-    stats = stats_path.read_text(encoding='utf8')
-    for x, value in zip([110, 330, 550], [repos, followers, active]):
+    for value in [repos, followers, active]:
         if type(value) is not int or value < 0:
             raise ValueError('Invalid GitHub statistics')
-        pattern = fr'<text x="{x}" y="48"[^>]*>[\d,]+</text>'
-        tag = f'<text x="{x}" y="48" fill="#60f6db" font-family="Consolas,Menlo,monospace" font-weight="700" font-size="32" text-anchor="middle">{value}</text>'
-        stats = replace_one(stats, pattern, tag)
+    heat_path, stats_path = ASSETS / 'calendar.svg', ASSETS / 'stats.svg'
+    readme_path = ROOT / 'README.md'
+    heat_svg = calendar_card(total, days, COLORS)
+    stats = stats_card([(repos, 'Public repositories'), (followers, 'Followers'), (active, 'Active days')])
     for svg in [heat_svg, stats]:
         ElementTree.fromstring(svg)
     md = readme_path.read_text(encoding='utf8')
     generated = {heat_path: heat_svg, stats_path: stats, readme_path: md}
     if pinned is not None:
         project_cards = []
-        for repo in pinned:
+        for index, repo in enumerate(pinned or FEATURED):
             name = repo['name']
-            full_name = repo['nameWithOwner']
+            url = html_escape(f"https://github.com/{repo.get('nameWithOwner') or LOGIN + '/' + name}", quote=True)
             language = (repo.get('primaryLanguage') or {}).get('name') or 'Software project'
             description = (repo.get('description') or 'A pinned project from my GitHub profile.').strip()
             description = re.sub(r'\s+', ' ', description)
             slug = re.sub(r'[^A-Za-z0-9_.-]+', '-', name).strip('-.')[:80] or 'repository'
             card_path = ASSETS / f'project-{slug}.svg'
-            from xml.sax.saxutils import escape
-            safe_name, safe_language = map(escape, (name, language))
-            card_description = escape(description[:72])
-            color = '#add995' if len(name) % 2 else '#89ceff'
-            card = (f'<svg xmlns="http://www.w3.org/2000/svg" width="620" height="106" viewBox="0 0 620 106">'
-                    f'<path d="M3 0h614v3h3v100h-3v3h-614v-3h-3v-100h3Z" fill="#334755"/>'
-                    f'<path d="M4 1h612v3h3v98h-3v3h-612v-3h-3v-98h3Z" fill="#101b26"/>'
-                    f'<circle cx="24" cy="24" r="6" fill="{color}"/>'
-                    f'<text x="44" y="31" fill="#60f6db" font-family="Consolas,Menlo,monospace" font-weight="700" font-size="18">{safe_name}</text>'
-                    f'<text x="600" y="32" fill="#89ceff" font-family="Segoe UI,Arial,sans-serif" font-weight="600" font-size="22" text-anchor="end">↗</text>'
-                    f'<text x="18" y="60" fill="#d7eafa" font-family="Segoe UI,Arial,sans-serif" font-weight="500" font-size="15">{card_description}</text>'
-                    f'<rect x="19" y="80" width="9" height="9" fill="{color}"/>'
-                    f'<text x="38" y="90" fill="#aebfd4" font-family="Consolas,Menlo,monospace" font-size="14">{safe_language}</text></svg>')
+            card = project_card(name, description, language, [TEAL, AMBER, BLUE, CORAL, PURPLE][index % 5])
             ElementTree.fromstring(card)
             generated[card_path] = card
-            project_cards.append(f'<p align="center">\n<a href="https://github.com/{html_escape(full_name, quote=True)}"><img src="./assets/profile/{card_path.name}" width="100%" alt="{html_escape(name, quote=True)} — {html_escape(language, quote=True)}. {html_escape(description, quote=True)}" /></a>\n</p>')
-        section = '<!-- PINNED_PROJECTS:START -->\n' + ('\n\n'.join(project_cards) if project_cards else '<p align="center">Pin repositories on GitHub to feature them here.</p>') + '\n<!-- PINNED_PROJECTS:END -->'
+            buttons = f'<a href="{url}"><img src="./assets/profile/btn-code.svg" alt="{html_escape(name)} code" /></a>'
+            if name in LIVE_DEMOS and (repo.get('nameWithOwner') or LOGIN + '/').split('/')[0].lower() == LOGIN.lower():
+                buttons = (f'<a href="{LIVE_DEMOS[name]}"><img src="./assets/profile/btn-demo.svg" '
+                           f'alt="{html_escape(name)} live demo" /></a> &nbsp; ' + buttons)
+            project_cards.append(f'<p align="center">\n<a href="{url}"><img src="./assets/profile/{card_path.name}" width="100%" '
+                                 f'alt="{html_escape(name + ": " + description, quote=True)}" /></a>\n<br/>{buttons}\n</p>')
+        section = '<!-- PINNED_PROJECTS:START -->\n' + '\n\n'.join(project_cards) + '\n<!-- PINNED_PROJECTS:END -->'
         md, count = re.subn(r'<!-- PINNED_PROJECTS:START -->.*?<!-- PINNED_PROJECTS:END -->', lambda _: section, md, flags=re.S)
         if count == 0:
             anchor = '<img src="./assets/profile/repos.svg" width="100%" alt="Selected projects" />'
