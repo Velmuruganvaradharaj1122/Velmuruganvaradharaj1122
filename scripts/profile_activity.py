@@ -6,12 +6,13 @@ import re
 import time
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
 from art3d import AMBER, BLUE, CORAL, PURPLE, TEAL
 from pixel_cards import calendar_card, project_card, stats_card
-from pixel_room import phase_at, room, status_bar
+from pixel_room import phase_at, room, song_for, status_bar
 
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / 'assets/profile'
@@ -141,7 +142,7 @@ def render(total, days, repos, followers, commit, now):
     stats = stats_card([(repos, 'Public repositories'), (followers, 'Followers'), (active, 'Active days')])
     week = [days.get(last - timedelta(days=6 - i), 0) for i in range(7)]
     project = next(item for item in PROJECTS if item[0] == commit['repo'])
-    state = {**commit, 'title': project[1].title(), 'phase': phase_at(now.hour), 'week': week, 'awake': days.get(now.date(), 0) > 0}
+    state = {**commit, 'title': project[1].title(), 'phase': phase_at(now.hour), 'song': song_for(phase_at(now.hour), now.date()), 'week': week, 'awake': days.get(now.date(), 0) > 0}
     scene, status = room(state), status_bar(state)
     for svg in [heat_svg, stats, scene, status]:
         ElementTree.fromstring(svg)
@@ -174,8 +175,9 @@ def render(total, days, repos, followers, commit, now):
         start = f'<img src="./assets/profile/{name}.svg" width="100%" alt="'
         md = replace_one(md, re.escape(start) + '[^"]*"', start + alt + '"')
     md = replace_one(md, r'<sub>(?:Snapshot from|Last updated) [0-9]+ [A-Za-z]+ [0-9]{4}', f'<sub>Last updated {last:%d %B %Y}')
-    link = project[5] or f'https://github.com/{LOGIN}/{project[0]}'
-    bar = f'<a href="{link}"><img align="right" src="./assets/profile/status.svg" width="400" alt="Working on {html_escape(project[1].title())}" /></a>'
+    title, artists = state['song']
+    link = 'https://open.spotify.com/search/' + quote(f"{title} {artists.split(',')[0]}")
+    bar = f'<a href="{link}"><img align="right" src="./assets/profile/status.svg" width="400" alt="Listen to {html_escape(title)} on Spotify" /></a>'
     md = replace_one(md, r'<a href="[^"]*"><img align="right" src="\./assets/profile/status\.svg"[^>]*></a>', bar)
     generated[readme_path] = md
     return generated

@@ -2,6 +2,7 @@
 import random
 import re
 import textwrap
+from pathlib import Path
 
 from art3d import AMBER, CORAL, SANS, TEAL, shade, svg, text
 
@@ -114,13 +115,13 @@ DIM = (.55, .62, .86)         # under the desk
 # The room follows the time in India: sky bands, sky disc, buildings, wall and how strongly the lamps show.
 PHASES = {
     'dawn': dict(sky=['#3a4a8f', '#6a63a8', '#a878a8', '#e09a94', '#f4b98a', '#ffd9a0'], disc=(20, 38, '#ffe3a3', '#ffd07a'), town=['#6b5f98', '#5f548c'], lit=.25,
-                 palm='#3b3566', wall=('#2b3a78', '#5b5a98'), brick='#46549a', lamps=.7, stars=6, greeting='Good morning'),
+                 palm='#3b3566', wall=('#2b3a78', '#5b5a98'), brick='#46549a', lamps=.7, stars=6),
     'day': dict(sky=['#4fa3e8', '#62b1ee', '#79c0f2', '#93cff5', '#afdef7', '#cdebf8'], disc=(49, 19, '#fff3b0', '#ffd95e'), town=['#8fa9d6', '#7d99cb'], lit=0,
-                palm='#2c7a5c', wall=('#4668ad', '#6f93cf'), brick='#5d80c4', lamps=.35, stars=0, greeting='Good afternoon'),
+                palm='#2c7a5c', wall=('#4668ad', '#6f93cf'), brick='#5d80c4', lamps=.35, stars=0),
     'evening': dict(sky=['#4b3f8c', '#7a4c96', '#b8588e', '#e8707a', '#ff9566', '#ffc077'], disc=(48, 40, '#ffe08a', '#ffb347'), town=['#5a3d78', '#4c3470'], lit=.55,
-                    palm='#2f1f4e', wall=('#2e2c68', '#54407e'), brick='#46428a', lamps=.8, stars=4, greeting='Good evening'),
+                    palm='#2f1f4e', wall=('#2e2c68', '#54407e'), brick='#46428a', lamps=.8, stars=4),
     'night': dict(sky=['#0f1744', '#17235a', '#223372', '#373f86', '#5a4a8e', '#86588f'], disc=(48.5, 20.5, '#fff1bf', '#ecdca0'), town=['#2b2f6b', '#242a62'], lit=.5,
-                  palm='#10163f', wall=('#141d4f', '#22357a'), brick='#26397c', lamps=1, stars=20, greeting='Good evening')}
+                  palm='#10163f', wall=('#141d4f', '#22357a'), brick='#26397c', lamps=1, stars=20)}
 
 
 def phase_at(hour):
@@ -468,10 +469,32 @@ def mug():
     return svg(36, 37, show(p) + steam, css, 'Coffee').replace('width="36" height="37"', 'width="108" height="111"', 1)
 
 
+# Songs for each part of the day: title, artists. One is picked at every refresh.
+SONGS = {
+    'dawn': ('Morning boost', [('Viva La Vida', 'Coldplay'), ('Happy', 'Pharrell Williams'), ('Walking on Sunshine', 'Katrina and the Waves'), ('Good Life', 'OneRepublic')]),
+    'day': ('Work energy', [('Blinding Lights', 'The Weeknd'), ('Uptown Funk', 'Mark Ronson, Bruno Mars'), ('Levitating', 'Dua Lipa'), ('Believer', 'Imagine Dragons'),
+                            ("Can't Stop the Feeling!", 'Justin Timberlake')]),
+    'evening': ('Sunset party', [('Shape of You', 'Ed Sheeran'), ('Cheap Thrills', 'Sia, Sean Paul'), ('Watermelon Sugar', 'Harry Styles'), ('Sunflower', 'Post Malone, Swae Lee')]),
+    'night': ('Late-night coding', [('Wake Me Up', 'Avicii'), ('Starboy', 'The Weeknd, Daft Punk'), ('Titanium', 'David Guetta, Sia'), ("Don't Start Now", 'Dua Lipa'), ('Midnight City', 'M83')])}
+
+
+def song_for(phase, day):
+    songs = SONGS[phase][1]
+    return songs[day.toordinal() % len(songs)]
+
+
 def status_bar(state):
-    css = '@keyframes eq{50%{transform:scaleY(.3)}}.e{transform-box:fill-box;transform-origin:bottom;animation:eq .9s ease-in-out infinite}'
-    bars = ''.join(f'<rect class="e" style="animation-delay:{-d}s" x="{17 + 6 * i}" y="13" width="4" height="15" fill="#0b1424"/>' for i, d in enumerate((.1, .5, .3)))
-    greeting, title = PHASES[state['phase']]['greeting'], state['title']
-    line = f'{greeting} from India'
-    return svg(500, 41, f'<rect width="500" height="41" rx="5" fill="#fff"/><circle cx="25" cy="20.5" r="15" fill="{TEAL}"/>{bars}'
-               + text(52, 26, f'Working on {title}', '#121212', 16, SANS, 600) + text(488, 26, line, '#4b5563', 14.5, SANS, 500, 'end'), css, f'{line}. Working on {title}')
+    """A music card: the song picked for this time of day."""
+    title, artists = state['song']
+    vibe, green = SONGS[state['phase']][0], '#1DB954'
+    icon = (Path(__file__).resolve().parents[1] / 'assets/icons/spotify.svg').read_text(encoding='utf8')
+    mark = re.search(r'<path d="[^"]+"', icon)[0] + f' fill="{green}"/>'
+    css = ('@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}.e{transform-box:fill-box;transform-origin:bottom;animation:eq 1s ease-in-out infinite}'
+           '@keyframes go{from{transform:scaleX(0)}to{transform:scaleX(1)}}.go{transform-origin:62px 0;animation:go 30s linear infinite}'
+           '@keyframes dot{to{transform:translateX(424px)}}.dot{animation:dot 30s linear infinite}')
+    bars = ''.join(f'<rect class="e" style="animation-duration:{d}s;animation-delay:{-d * i * .37:.2f}s" x="{458 + i * 6}" y="9" width="4" height="22" rx="1" fill="{green}"/>'
+                   for i, d in enumerate((.9, 1.25, .75, 1.1, .95)))
+    return svg(500, 58, f'<rect width="500" height="58" rx="7" fill="#fff"/><svg x="13" y="10" width="37" height="37" viewBox="0 0 24 24">{mark}</svg>'
+               + text(62, 23, title, '#121212', 17, SANS, 700) + text(62, 40, artists, '#5f6672', 13.5, SANS, 500) + text(446, 23, vibe, '#15803d', 13, SANS, 600, 'end') + bars
+               + f'<rect x="62" y="48" width="424" height="3" rx="1.5" fill="#e2e5ea"/><rect class="go" x="62" y="48" width="424" height="3" rx="1.5" fill="{green}"/><circle class="dot" cx="62" cy="49.5" r="4" fill="{green}"/>',
+               css, f'{vibe}: {title} by {artists}. Listen on Spotify')
