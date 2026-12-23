@@ -1,4 +1,4 @@
-<h2>Hi, I'm <a href="https://www.linkedin.com/in/velmuruganv11/">Velmurugan</a>! <img src="./assets/profile/runner.svg" width="42" alt="" /><a href="https://open.spotify.com/search/Titanium%20David%20Guetta"><img align="right" src="./assets/profile/status.svg" width="400" alt="Listen to Titanium on Spotify" /></a></h2>
+<h2>Hi, I'm <a href="https://www.linkedin.com/in/velmuruganv11/">Velmurugan</a>! <img src="./assets/profile/runner.svg" width="42" alt="" /><a href="https://open.spotify.com/search/Believer%20Imagine%20Dragons"><img align="right" src="./assets/profile/status.svg" width="400" alt="Listen to Believer on Spotify" /></a></h2>
 
 <img src="./assets/profile/room.svg" width="100%" alt="Animated pixel art of a developer coding at night beside a window with a Tamil Nadu temple tower" />
 
@@ -98,15 +98,15 @@ const velmurugan = {
 ### <img src="./assets/profile/icon-activity.svg" width="50" alt="" /> GitHub Activity
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="106 contributions in the year ending 2026-12-22." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="106 contributions in the year ending 2026-12-23." /></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122"><img src="./assets/profile/stats.svg" width="100%" alt="42 public repositories, 7 followers and 17 active days as of 2026-12-22." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122"><img src="./assets/profile/stats.svg" width="100%" alt="42 public repositories, 7 followers and 17 active days as of 2026-12-23." /></a>
 </p>
 
 <p align="center">
-<sub>Last updated 22 December 2026 &nbsp; · &nbsp; <a href="https://github.com/Velmuruganvaradharaj1122">View current GitHub activity</a></sub>
+<sub>Last updated 23 December 2026 &nbsp; · &nbsp; <a href="https://github.com/Velmuruganvaradharaj1122">View current GitHub activity</a></sub>
 </p>
 
 <img align="left" src="./assets/profile/runner.svg" width="42" alt="" />
