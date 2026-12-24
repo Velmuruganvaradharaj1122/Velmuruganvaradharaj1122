@@ -1,4 +1,4 @@
-<h2>Hi, I'm <a href="https://www.linkedin.com/in/velmuruganv11/">Velmurugan</a>! <img src="./assets/profile/runner.svg" width="42" alt="" /><a href="https://open.spotify.com/search/Midnight%20City%20M83"><img align="right" src="./assets/profile/status.svg" width="400" alt="Listen to Midnight City on Spotify" /></a></h2>
+<h2>Hi, I'm <a href="https://www.linkedin.com/in/velmuruganv11/">Velmurugan</a>! <img src="./assets/profile/runner.svg" width="42" alt="" /><a href="https://open.spotify.com/search/Wake%20Me%20Up%20Avicii"><img align="right" src="./assets/profile/status.svg" width="400" alt="Listen to Wake Me Up on Spotify" /></a></h2>
 
 <img src="./assets/profile/room.svg" width="100%" alt="Animated pixel art of a developer coding at night beside a window with a Tamil Nadu temple tower" />
 
