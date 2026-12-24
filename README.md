@@ -1,4 +1,4 @@
-<h2>Hi, I'm <a href="https://www.linkedin.com/in/velmuruganv11/">Velmurugan</a>! <img src="./assets/profile/runner.svg" width="42" alt="" /><a href="https://open.spotify.com/search/Can%27t%20Stop%20the%20Feeling%21%20Justin%20Timberlake"><img align="right" src="./assets/profile/status.svg" width="400" alt="Listen to Can&#x27;t Stop the Feeling! on Spotify" /></a></h2>
+<h2>Hi, I'm <a href="https://www.linkedin.com/in/velmuruganv11/">Velmurugan</a>! <img src="./assets/profile/runner.svg" width="42" alt="" /><a href="https://open.spotify.com/search/Midnight%20City%20M83"><img align="right" src="./assets/profile/status.svg" width="400" alt="Listen to Midnight City on Spotify" /></a></h2>
 
 <img src="./assets/profile/room.svg" width="100%" alt="Animated pixel art of a developer coding at night beside a window with a Tamil Nadu temple tower" />
 
@@ -98,11 +98,11 @@ const velmurugan = {
 ### <img src="./assets/profile/icon-activity.svg" width="50" alt="" /> GitHub Activity
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="169 contributions in the year ending 2026-12-24." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122#year-list-container"><img src="./assets/profile/calendar.svg" width="100%" alt="179 contributions in the year ending 2026-12-24." /></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/Velmuruganvaradharaj1122"><img src="./assets/profile/stats.svg" width="100%" alt="62 public repositories, 7 followers and 20 active days as of 2026-12-24." /></a>
+<a href="https://github.com/Velmuruganvaradharaj1122"><img src="./assets/profile/stats.svg" width="100%" alt="62 public repositories, 7 followers and 21 active days as of 2026-12-24." /></a>
 </p>
 
 <p align="center">
